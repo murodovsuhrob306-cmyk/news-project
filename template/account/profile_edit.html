@@ -1,0 +1,15 @@
+{% extends 'news/base.html' %}
+{% load static %}
+{% block title %} Foydalanuvchi ma`lumotlarini o`zgartrish {% endblock title %}
+
+{% block content %}
+    <h1>Foydalanuvchi ma`lumotlarini o`zgartrish</h1>
+    <p>Siz o`zingiz haqingizndagi malutmotlarni quydagi forma orqqalik o`zgatirishingiz mumkun</p>
+
+    <form method="post" enctype="multipart/form-data">
+        {% csrf_token %}
+        {{ user_form.as_p }}
+        {{ profile_form.as_p }}
+        <button type="submit">O`zgartrishni saqlash</button>
+    </form>
+{% endblock content %}

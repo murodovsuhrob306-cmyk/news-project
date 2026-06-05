@@ -1,0 +1,12 @@
+{% extends 'news/base.html' %}
+{% load static %}
+{% block title %} Foydalanuivchilarni ro`yaxatdan o`tkazish {% endblock title %}
+
+{% block content %}
+    <h1>Yangi Foydalauvchi ro`yxatdan o`tkazish</h1>
+    <p>Ro`yxatdan o`tish uchun quydagi formani to`ldiring</p>
+    <form method="post">{% csrf_token %}
+        {{ user_form.as_p }}
+        <button type="submit">Ro`yxatdan o`tish</button>
+    </form>
+{% endblock content %}

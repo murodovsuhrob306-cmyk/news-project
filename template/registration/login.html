@@ -1,0 +1,14 @@
+{% extends 'news/base.html' %}
+{% load static %}
+{% block title %} Login Sahifasi {% endblock title %}
+
+{% block content %}
+    <h2>Vew saytga kirish - login</h2>
+    <p>Iltimos saytga kirish uchun quydagi fomnni to`ldiring!</p>
+
+    <form method="post">{% csrf_token %}
+        {{ form.as_p }}
+        <button type="submit">Login</button>
+    </form>
+
+{% endblock content %}

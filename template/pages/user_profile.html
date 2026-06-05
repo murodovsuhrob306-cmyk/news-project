@@ -1,0 +1,178 @@
+{% extends 'news/base.html' %}
+{% load static %}
+
+{% block title %}Foydalanuvchi Profili{% endblock title %}
+
+{% block content %}
+
+<style>
+
+    .profile-container{
+        width: 60%;
+        margin: 40px auto;
+        padding: 35px;
+        background-color: #ffffff;
+        border-radius: 15px;
+        box-shadow: 0 0 20px rgba(0,0,0,0.1);
+        font-family: Arial, sans-serif;
+    }
+
+    .welcome-text{
+        color: #333;
+        margin-bottom: 10px;
+    }
+
+    .logout-link{
+        color: crimson;
+        text-decoration: none;
+        font-weight: bold;
+    }
+
+    .logout-link:hover{
+        opacity: 0.8;
+    }
+
+    .profile-title{
+        margin-top: 25px;
+        margin-bottom: 20px;
+        color: #222;
+    }
+
+    .profile-image{
+        border-radius: 12px;
+        border: 2px solid #ddd;
+        margin-bottom: 20px;
+    }
+
+    .birth-date{
+        margin-bottom: 25px;
+        color: #444;
+    }
+
+    .profile-info label{
+        display: block;
+        margin-bottom: 18px;
+        font-weight: bold;
+        color: #444;
+    }
+
+    .profile-info input{
+        width: 100%;
+        padding: 12px;
+        margin-top: 6px;
+        border: 1px solid #ccc;
+        border-radius: 10px;
+        background-color: #f5f5f5;
+        outline: none;
+        font-size: 15px;
+    }
+
+    .profile-links{
+        margin-top: 30px;
+        display: flex;
+        gap: 15px;
+        flex-wrap: wrap;
+    }
+
+    .profile-btn{
+        text-decoration: none;
+        padding: 12px 22px;
+        border-radius: 10px;
+        font-weight: bold;
+        color: white;
+        transition: 0.3s;
+        display: inline-block;
+    }
+
+    .password-btn{
+        background-color: #007bff;
+    }
+
+    .edit-btn{
+        background-color: crimson;
+    }
+
+    .profile-btn:hover{
+        transform: translateY(-2px);
+        opacity: 0.9;
+    }
+
+</style>
+
+<div class="profile-container">
+
+    <h2 class="welcome-text">
+        Xush kelibsiz, {{ user.username }}
+    </h2>
+
+    <form method="post" action="{% url 'logout' %}">
+        {% csrf_token %}
+        <button type="submit" class="btn btn-danger mp-3" style="float: right;">Logout</button>
+    </form>
+
+    <h2 class="profile-title">
+        Siz haqingizdagi ma'lumotlar
+    </h2>
+
+    <img src="{{ profile.photo.url }}"
+         alt="User Photo"
+         width="30%"
+         class="profile-image">
+
+    <h4 class="birth-date">
+        Tug'ilgan yilingiz: {{ profile.data_of_birth }}
+    </h4>
+
+    <div class="profile-info">
+
+        <label>
+            Username:
+            <input type="text"
+                   value="{{ user.username }}"
+                   readonly
+                   placeholder="Kiritilmagan">
+        </label>
+
+        <label>
+            Emailingiz:
+            <input type="text"
+                   value="{{ user.email }}"
+                   readonly
+                   placeholder="Kiritilmagan">
+        </label>
+
+        <label>
+            Ismingiz:
+            <input type="text"
+                   value="{{ user.first_name }}"
+                   readonly
+                   placeholder="Kiritilmagan">
+        </label>
+
+        <label>
+            Familyangiz:
+            <input type="text"
+                   value="{{ user.last_name }}"
+                   readonly
+                   placeholder="Kiritilmagan">
+        </label>
+
+    </div>
+
+    <div class="profile-links">
+
+        <a href="{% url 'password_change' %}"
+           class="profile-btn password-btn">
+            Parolni almashtirish
+        </a>
+
+        <a href="{% url 'edit_user_information' %}"
+           class="profile-btn edit-btn">
+            Profileni o‘zgartirish
+        </a>
+
+    </div>
+
+</div>
+
+{% endblock %}
